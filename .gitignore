@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Build files
+build/
+dist/
+.pio/
+
+# Private recordings and sensor data
+data/*
+!data/.gitkeep
+!data/README.md
