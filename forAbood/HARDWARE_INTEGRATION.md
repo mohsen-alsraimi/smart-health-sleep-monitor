@@ -1,6 +1,6 @@
-# Pulse Atlas • ESP32-C3 and Android bench guide
+﻿# Pulse Atlas â€¢ ESP32-C3 and Android bench guide
 
-If the board is unavailable, use the [Windows laptop peripheral](WINDOWS_TRANSMITTER.md) instead of flashing firmware. It works with the same Android BLE test account and receiver. A Windows trial cannot validate physical ESP32 performance.
+If the board is unavailable, use the Windows laptop peripheral (distributed separately) instead of flashing firmware. It works with the same Android BLE test account and receiver. A Windows trial cannot validate physical ESP32 performance.
 
 Use a **separate test board** or obtain the hardware team's agreement before flashing. Upload replaces the image on that board. No upload is required to compile. The existing idp-proto project is untouched. Use only synthetic data until institutional approval and applicable informed consent are in place.
 
@@ -10,7 +10,7 @@ Run PowerShell at the repository root. The project uses the same lolin_c3_mini E
 
 ```powershell
 $pio = "$HOME\.platformio\penv\Scripts\pio.exe"
-$project = "firmware/PlatformIO/Projects/ble-integration-test"
+$project = "forAbood/ble-integration-test"
 & $pio run -d $project -e esp32c3
 & $pio device list
 ```
@@ -72,12 +72,12 @@ flutter build apk --debug --dart-define=API_URL=https://api-lab.your-domain.exam
 adb install -r build/app/outputs/flutter-apk/app-debug.apk
 ```
 
-Rebuild the USB variant with `flutter build apk --debug --dart-define=API_URL=http://127.0.0.1:8000`. A changed URL has a separate credential and queue namespace. Drain pending packets before switching. For production use a managed HTTPS endpoint, PostgreSQL, ENVIRONMENT=production, a private release signing key and an explicit HTTPS API_URL as described in [deployment](DEPLOYMENT.md). Do not deploy debug signing keys, raw LAN HTTP, or serial passkey output.
+Rebuild the USB variant with `flutter build apk --debug --dart-define=API_URL=http://127.0.0.1:8000`. A changed URL has a separate credential and queue namespace. Drain pending packets before switching. For production use a managed HTTPS endpoint, PostgreSQL, ENVIRONMENT=production, a private release signing key and an explicit HTTPS API_URL as described in deployment guide (distributed separately). Do not deploy debug signing keys, raw LAN HTTP, or serial passkey output.
 
 ## 3. Pair and inspect
 
-1. Sign out of any app simulator session. Create an account with a new email and choose **ESP32 BLE test · synthetic**. Leave watch study mode disabled. Check that the header says BLE TEST.
-2. Turn on Bluetooth, verify automatic phone time and open **Settings → Watch & sync → BLE diagnostics**. Press Scan for watches. On Android 12+ grant nearby devices. On older Android grant location while using the app and enable location services. No location is recorded. Allow notifications to see the active monitoring indicator on Android 13+.
+1. Sign out of any app simulator session. Create an account with a new email and choose **ESP32 BLE test Â· synthetic**. Leave watch study mode disabled. Check that the header says BLE TEST.
+2. Turn on Bluetooth, verify automatic phone time and open **Settings â†’ Watch & sync â†’ BLE diagnostics**. Press Scan for watches. On Android 12+ grant nearby devices. On older Android grant location while using the app and enable location services. No location is recorded. Allow notifications to see the active monitoring indicator on Android 13+.
 3. Select **Pulse Atlas TEST** by address. Enter the serial passkey if prompted. If the protected read fails, pair in Android Bluetooth Settings and reconnect. Check the connected ID against the board console. An Android bond and initial online authorization are required. Reuse the original account on later runs. If Android has cached an older GATT schema, forget that test bond and pair again.
 4. Expect UTC sent, then a valid packet, local queue entry, ATT ACK and backend receipt. The serial console should show TEST TX and TEST ACK for the same ID. Compare the first accepted ID and nullable fields with the diagnostics JSON. Today should refresh without manual reload. Every seventh oxygen reading should be absent. Check that history and reports label the data as synthetic.
 5. Use r and verify a duplicate and an additional ACK write without a second unique measurement. Use d and check that the same identity reconnects, synchronizes UTC and resubscribes. A changed Android address requires a new selection. To test an incomplete frame, disconnect while the board is fragmenting a packet. The app should never acknowledge a partial payload.
@@ -105,7 +105,6 @@ The normative [v1 packet schema and examples](BLE_PROTOCOL.md) apply. Reuse the 
 
 Predeclare the trial conditions, expected distinct packet count N, fixed separation, radio environment, phone/OS, board build, 5 s cadence, retry policy, disconnect schedule and observation cutoff. Run a clean baseline separately from fault injection. Start a fresh login and record the first **TX** ID. Keep a redacted serial trace without passkeys. Count distinct TX IDs only, excluding RETRY and ACK lines. Use s to stop new generation and wait for the defined cutoff. If the planned count is not reached, mark the trial incomplete and record skipped samples, resets and buffer saturation.
 
-For contiguous IDs enter the initial 16-digit hexadecimal ID and actual distinct TX count in BLE diagnostics. The formula is 100 × distinct locally stored IDs in the transmitted interval / distinct transmitted IDs. Missing equals transmitted minus matched. Without a known interval the app shows internal gaps only. An ACK write indicates an Android write response. Check the board's matching ACK lines separately. Counters are in memory per device and reset on logout/process restart. Save evidence before leaving.
+For contiguous IDs enter the initial 16-digit hexadecimal ID and actual distinct TX count in BLE diagnostics. The formula is 100 Ã— distinct locally stored IDs in the transmitted interval / distinct transmitted IDs. Missing equals transmitted minus matched. Without a known interval the app shows internal gaps only. An ACK write indicates an Android write response. Check the board's matching ACK lines separately. Counters are in memory per device and reset on logout/process restart. Save evidence before leaving.
 
-For non-contiguous runs reconcile sets externally. Export /measurements filtered by device and timestamps, paging until exhausted after the queue drains. Populate private CSV columns sent,received using distinct TX IDs and received IDs in the same encoding and run `python -m backend.validation data/trial.csv`. This checks end-to-end delivery including server sync. Record BLE-only results separately. Include N, numerator, lost IDs, retries, invalid packets, duplicates, delays and exact unrounded ratio. The R6 target is ≥99% under the agreed controlled conditions. Compilation, software fixtures and ACK counts alone cannot establish it.
-
+For non-contiguous runs reconcile sets externally. Export /measurements filtered by device and timestamps, paging until exhausted after the queue drains. Populate private CSV columns sent,received using distinct TX IDs and received IDs in the same encoding and run `python -m backend.validation data/trial.csv`. This checks end-to-end delivery including server sync. Record BLE-only results separately. Include N, numerator, lost IDs, retries, invalid packets, duplicates, delays and exact unrounded ratio. The R6 target is â‰¥99% under the agreed controlled conditions. Compilation, software fixtures and ACK counts alone cannot establish it.
