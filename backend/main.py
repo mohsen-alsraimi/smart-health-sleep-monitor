@@ -1,4 +1,5 @@
-import hashlib, os, secrets, time, json
+import hashlib, logging, os, re, secrets, time, json
+from functools import lru_cache
 from datetime import date, timedelta
 from typing import Annotated, Literal
 from fastapi import FastAPI, Depends, HTTPException, Request, Response, Query
@@ -13,21 +14,57 @@ from .contracts import Login, Registration, Device, Batch
 from .analytics import DAY, history, refresh, owned, quality
 from .report import render
 
-app = FastAPI(title="Team 4 • Monitor", version="1.0")
+app = FastAPI(
+    title="Team 4 • Monitor",
+    version="1.0",
+    openapi_url=None if db.production else "/openapi.json",
+)
+origin = os.getenv("WEB_ORIGIN", "" if db.production else "http://localhost:7357")
+if db.production and origin and not origin.startswith("https://"):
+    raise RuntimeError("WEB_ORIGIN must be an HTTPS origin")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[os.getenv("WEB_ORIGIN", "http://localhost:7357")],
+    allow_origins=[origin] if origin else [],
     allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )
 
 
+@lru_cache(maxsize=16)
+def untrusted_peer(peer):
+    # Uvicorn leaves the socket address intact for peers outside the allowlist.
+    logging.getLogger("uvicorn.error").warning(
+        "Untrusted HTTPS proxy peer %s on /health. Verify ingress before updating FORWARDED_ALLOW_IPS.",
+        peer,
+    )
+
+
 @app.middleware("http")
 async def transport(request: Request, call_next):
-    if db.production and request.url.scheme != "https":
-        return Response(status_code=400)
+    if db.production and request.scope["scheme"] != "https":
+        if (
+            request.method == "GET"
+            and request.scope["path"] == "/health"
+            and request.headers.getlist("x-forwarded-proto") == ["https"]
+            and request.client
+        ):
+            untrusted_peer(request.client.host)
+        # Railway probes the container directly. No other path may bypass TLS.
+        if not (
+            request.method == "GET"
+            and request.scope["path"] == "/ready"
+            and re.fullmatch(
+                r"healthcheck\.railway\.app(?::[0-9]{1,5})?",
+                request.headers.get("host", "").lower(),
+            )
+            and "authorization" not in request.headers
+            and not request.scope["query_string"]
+        ):
+            return Response(status_code=400)
     response = await call_next(request)
     response.headers["Cache-Control"] = "no-store"
+    if db.production and request.scope["scheme"] == "https":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000"
     return response
 
 
@@ -120,7 +157,11 @@ def live():
 
 @app.get("/ready")
 def ready(c: Conn):
-    if c.scalar(text("select max(version) from revisions")) != 3:
+    if list(c.scalars(text("SELECT version FROM revisions ORDER BY version"))) != [
+        1,
+        2,
+        3,
+    ]:
         raise HTTPException(503)
     return {"status": "ready"}
 

@@ -2,6 +2,8 @@
 
 import os
 from dotenv import load_dotenv
+from sqlalchemy.engine import make_url
+from sqlalchemy.exc import ArgumentError
 from sqlalchemy import (
     MetaData,
     Table,
@@ -19,12 +21,46 @@ from sqlalchemy import (
     text,
 )
 
+
+def database_url(value, production, *, sslmode="require", railway=False):
+    # Change only the driver. Preserve escaped credentials, IPv6 and query options.
+    try:
+        url = make_url(value)
+    except (ArgumentError, ValueError):
+        raise RuntimeError("Invalid DATABASE_URL") from None
+    if url.drivername in ("postgres", "postgresql"):
+        url = url.set(drivername="postgresql+psycopg")
+    if production:
+        if url.drivername != "postgresql+psycopg" or not url.host or not url.database:
+            raise RuntimeError("Production requires a PostgreSQL host and database")
+        if railway and (
+            not url.host.lower().endswith(".railway.internal")
+            or any(k in url.query for k in ("host", "hostaddr", "service"))
+        ):
+            raise RuntimeError("Use the private Railway PostgreSQL URL")
+        levels = ("require", "verify-ca", "verify-full")
+        mode = url.query.get("sslmode", "require")
+        if mode not in levels or sslmode not in levels:
+            raise RuntimeError("PostgreSQL TLS is required")
+        # A URL default must never weaken an operator's libpq policy.
+        url = url.update_query_dict({"sslmode": max(mode, sslmode, key=levels.index)})
+    return url
+
+
 load_dotenv()
-url = os.getenv("DATABASE_URL", "sqlite:///data/monitor.db")
 production = os.getenv("ENVIRONMENT") == "production"
-if production and not url.startswith("postgresql+psycopg://"):
-    raise RuntimeError("Production requires PostgreSQL")
-engine = create_engine(url, pool_pre_ping=True)
+url = database_url(
+    os.getenv("DATABASE_URL", "sqlite:///data/monitor.db"),
+    production,
+    sslmode=os.getenv("PGSSLMODE", "require"),
+    railway=bool(os.getenv("RAILWAY_ENVIRONMENT_ID")),
+)
+engine = create_engine(
+    url,
+    pool_pre_ping=True,
+    hide_parameters=True,
+    connect_args={"connect_timeout": 10} if production else {},
+)
 if engine.dialect.name == "sqlite":
 
     @event.listens_for(engine, "connect")
@@ -170,8 +206,15 @@ def allow_test_source(c):
             )
 
 
+def migration_lock(c):
+    # Serialize overlapping deploys on the same database, released at commit.
+    if c.dialect.name == "postgresql":
+        c.execute(text("SELECT pg_advisory_xact_lock(70404103)"))
+
+
 def migrate():
     with engine.begin() as c:
+        migration_lock(c)
         c.execute(
             text("CREATE TABLE IF NOT EXISTS revisions (version INTEGER PRIMARY KEY)")
         )
@@ -186,6 +229,7 @@ def migrate():
     with engine.connect() as c:
         sqlite = c.dialect.name == "sqlite"
         try:
+            migration_lock(c)
             if sqlite:
                 c.exec_driver_sql("PRAGMA foreign_keys=OFF")
                 c.exec_driver_sql("BEGIN IMMEDIATE")

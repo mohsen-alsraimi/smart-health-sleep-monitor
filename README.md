@@ -16,7 +16,9 @@ flutter test
 flutter build apk --release
 ```
 
-## Optional FastAPI reference development on Windows
+## FastAPI development on Windows
+
+See [Railway setup](docs/software/DEPLOYMENT.md) for the synthetic API deployment. For local tests, install `backend/requirements-test.txt` in the existing environment. It includes the runtime dependencies. The Android companion stays offline.
 
 With the environment already installed, run `./scripts/backend.ps1 serve` to migrate the local database and start the API. Use `./scripts/backend.ps1 test` or `./scripts/backend.ps1 live` for verification. The launcher detects the optional pure-Python libraries automatically. Equivalent manual commands follow.
 

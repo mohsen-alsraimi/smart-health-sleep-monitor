@@ -1,6 +1,6 @@
 # HTTP API v1
 
-Use /docs and /openapi.json for executable schemas. Send UTF-8 JSON and Authorization: Bearer TOKEN after registration or login. Dev base is http://127.0.0.1:8000. Production requires HTTPS. No raw audio or arbitrary metadata is accepted.
+Use /docs and /openapi.json locally for executable schemas. Production disables interactive documentation and schema routes. Send UTF-8 JSON and Authorization: Bearer TOKEN after registration or login. Dev base is http://127.0.0.1:8000. Production requires HTTPS. Railway's internal GET /ready probe is the only HTTP exception. No raw audio or arbitrary metadata is accepted.
 
 |Operation|Input and result|
 |---|---|

@@ -1,5 +1,24 @@
 # Team 4 implementation log
 
+## 2026-12-13 · Phase 2 deployment checks
+
+The feature-branch deployment uses a private Railway database hostname and honors the stricter PostgreSQL TLS setting from the URL or PGSSLMODE. The production probe accepts Railway's hostname with or without a port. Tests reject a lookalike hostname, query strings, authorization headers, other routes and untrusted forwarded headers.
+
+All 47 backend tests and both live API scenarios passed. A disposable PostgreSQL 17 test with a temporary CA and a loopback-only application listener accepted the matching certificate and rejected a hostname mismatch. Concurrent migrations, HTTP probe behavior, authentication, synthetic ingestion, replay handling, scoring and PDF generation passed. Flutter regression tests passed (33), with clean static analysis.
+
+The [Railway guide](DEPLOYMENT.md) covers the dashboard checks still required. No live Railway environment was provisioned. Docker build, private DNS resolution, the managed certificate and actual proxy peer allowlist remain deployment checks.
+
+## 2026-12-13 · Railway Phase 1 preparation
+
+Branch `feature/online-app` starts at the offline checkpoint `56c2058`. The offline application and firmware are unchanged. No cloud project, service, commit or deployment was created. The existing deletion of docs/team-test.md is outside this change.
+
+- Added the Python 3.12 non-root Docker image definition, restricted build context, Linux hash lock, separate test dependencies, startup launcher and schema-validated railway.toml. [Deployment guide](DEPLOYMENT.md) covers dashboard setup, secret references, trusted proxies, healthchecks and rollback.
+- Production requires PostgreSQL with TLS. Standard PostgreSQL URLs select psycopg 3. Startup serializes migration transactions and binds the runtime port only after success. The Railway launcher refuses watch mode. Direct HTTP is limited to the internal readiness check. Public HTTPS depends on verified proxy peers.
+- Verified 23 hash-pinned Linux x86-64 runtime packages using uv platform resolution and installation. Ran 46 pytest cases successfully with isolated test dependencies and again through the existing Windows launcher. The older environment warns about Starlette's HTTPX fallback and has incomplete optional dependencies for PyMuPDF 2.2. The isolated set uses HTTPX2 and PyMuPDF 1.28.2. No existing packages were replaced.
+- A temporary PostgreSQL 17 cluster on loopback with a temporary certificate and verify-full passed concurrent migrations, revision checks, dynamic port startup, HTTP rejection, trusted HTTPS forwarding, internal readiness, blocked watch registration, synthetic registration, device enrollment, duplicate ingestion, scores of 96 and 99, and PDF generation. The smoke harness restricted the listener to loopback and simulated proxy headers. Temporary storage was removed on shutdown.
+- Regression checks passed for both live API scenarios, all 33 Flutter tests, flutter analyze and the debug APK build. No Flutter functionality changed.
+- Pending verification includes an actual Docker build (no local container runtime), Railway edge addresses and HTTPS, managed database TLS and restore, resource limits, registration abuse controls and continuous monitoring. Use synthetic data only. Deployment and spending require separate approval.
+
 ## 2026-12-13 · Standalone Android release
 
 The standalone release supersedes earlier online-client instructions. Android package com.team04.smart_health_monitor.offline installs separately. No automatic import from the earlier package. No changes to FastAPI, Windows virtual transmitter or ESP32 firmware for this conversion.

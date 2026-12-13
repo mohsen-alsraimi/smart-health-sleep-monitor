@@ -1,0 +1,5 @@
+**
+!backend/
+backend/**
+!backend/*.py
+!backend/requirements-linux.lock
