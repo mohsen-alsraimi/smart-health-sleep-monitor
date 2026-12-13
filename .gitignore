@@ -21,3 +21,6 @@ dist/
 data/*
 !data/.gitkeep
 !data/README.md
+.pytest_cache/
+*.sqlite
+*.db

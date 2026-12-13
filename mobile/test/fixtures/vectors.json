@@ -1,0 +1,1231 @@
+{
+  "full": {
+    "packets": [
+      {
+        "v": 1,
+        "id": "0000000000000000",
+        "source": "sim",
+        "ts": 1735689600,
+        "quality": 0.9,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000001",
+        "source": "sim",
+        "ts": 1735693200,
+        "quality": 0.9,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000002",
+        "source": "sim",
+        "ts": 1735696800,
+        "quality": 0.9,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000003",
+        "source": "sim",
+        "ts": 1735700400,
+        "quality": 0.9,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000004",
+        "source": "sim",
+        "ts": 1735704000,
+        "quality": 0.9,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      }
+    ],
+    "history": {
+      "source": "sim",
+      "total": 5,
+      "good": 5,
+      "metrics": {
+        "hr": {
+          "count": 5,
+          "buckets": 5,
+          "min": 65.0,
+          "max": 65.0,
+          "avg": 65.0
+        },
+        "spo2": {
+          "count": 5,
+          "buckets": 5,
+          "min": 99.0,
+          "max": 99.0,
+          "avg": 99.0
+        },
+        "hrv": {
+          "count": 5,
+          "buckets": 5,
+          "min": 60.0,
+          "max": 60.0,
+          "avg": 60.0
+        },
+        "skin": {
+          "count": 5,
+          "buckets": 5,
+          "min": 34.0,
+          "max": 34.0,
+          "avg": 34.0
+        },
+        "movement": {
+          "count": 5,
+          "buckets": 5,
+          "min": 0.0,
+          "max": 0.0,
+          "avg": 0.0
+        },
+        "snoring": {
+          "count": 5,
+          "buckets": 5,
+          "min": 0.0,
+          "max": 0.0,
+          "avg": 0.0
+        },
+        "rest_hr": {
+          "count": 5,
+          "buckets": 5,
+          "min": 65.0,
+          "max": 65.0,
+          "avg": 65.0
+        }
+      },
+      "width": 3600,
+      "quality": 0.7,
+      "expected": 24,
+      "points": [
+        {
+          "ts": 1735689600,
+          "hr": 65.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        },
+        {
+          "ts": 1735693200,
+          "hr": 65.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        },
+        {
+          "ts": 1735696800,
+          "hr": 65.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        },
+        {
+          "ts": 1735700400,
+          "hr": 65.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        },
+        {
+          "ts": 1735704000,
+          "hr": 65.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        }
+      ],
+      "health": [
+        {
+          "day": 1735689600,
+          "version": "experimental-1",
+          "components": {
+            "rest_hr": 100.0,
+            "hrv": 100.0,
+            "oxygen": 96.0,
+            "activity": 70.0,
+            "skin": 100.0
+          },
+          "weights": [
+            30.0,
+            25.0,
+            25.0,
+            10.0,
+            10.0
+          ],
+          "coverage": 1.0,
+          "value": 96.0
+        }
+      ],
+      "sleep": [
+        {
+          "day": 1735689600,
+          "version": "experimental-1",
+          "components": {
+            "continuity": 100.0,
+            "stillness": 100.0,
+            "snoring": 100.0,
+            "oxygen": 96.0
+          },
+          "weights": [
+            30.0,
+            20.0,
+            25.0,
+            25.0
+          ],
+          "coverage": 1.0,
+          "value": 99.0
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "packets": [
+      {
+        "v": 1,
+        "id": "0000000000000000",
+        "source": "sim",
+        "ts": 1735689600,
+        "quality": 0.9,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000001",
+        "source": "sim",
+        "ts": 1735693200,
+        "quality": 0.9,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000002",
+        "source": "sim",
+        "ts": 1735696800,
+        "quality": 0.9,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      }
+    ],
+    "history": {
+      "source": "sim",
+      "total": 3,
+      "good": 3,
+      "metrics": {
+        "hr": {
+          "count": 3,
+          "buckets": 3,
+          "min": 65.0,
+          "max": 65.0,
+          "avg": 65.0
+        },
+        "spo2": {
+          "count": 3,
+          "buckets": 3,
+          "min": 99.0,
+          "max": 99.0,
+          "avg": 99.0
+        },
+        "hrv": {
+          "count": 3,
+          "buckets": 3,
+          "min": 60.0,
+          "max": 60.0,
+          "avg": 60.0
+        },
+        "skin": {
+          "count": 3,
+          "buckets": 3,
+          "min": 34.0,
+          "max": 34.0,
+          "avg": 34.0
+        },
+        "movement": {
+          "count": 3,
+          "buckets": 3,
+          "min": 0.0,
+          "max": 0.0,
+          "avg": 0.0
+        },
+        "snoring": {
+          "count": 3,
+          "buckets": 3,
+          "min": 0.0,
+          "max": 0.0,
+          "avg": 0.0
+        },
+        "rest_hr": {
+          "count": 3,
+          "buckets": 3,
+          "min": 65.0,
+          "max": 65.0,
+          "avg": 65.0
+        }
+      },
+      "width": 3600,
+      "quality": 0.7,
+      "expected": 24,
+      "points": [
+        {
+          "ts": 1735689600,
+          "hr": 65.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        },
+        {
+          "ts": 1735693200,
+          "hr": 65.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        },
+        {
+          "ts": 1735696800,
+          "hr": 65.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        }
+      ],
+      "health": [
+        {
+          "day": 1735689600,
+          "version": "experimental-1",
+          "components": {
+            "rest_hr": null,
+            "hrv": null,
+            "oxygen": null,
+            "activity": null,
+            "skin": null
+          },
+          "weights": [
+            30.0,
+            25.0,
+            25.0,
+            10.0,
+            10.0
+          ],
+          "coverage": 0.0,
+          "value": null
+        }
+      ],
+      "sleep": [
+        {
+          "day": 1735689600,
+          "version": "experimental-1",
+          "components": {
+            "continuity": null,
+            "stillness": null,
+            "snoring": null,
+            "oxygen": null
+          },
+          "weights": [
+            30.0,
+            20.0,
+            25.0,
+            25.0
+          ],
+          "coverage": 0.0,
+          "value": null
+        }
+      ]
+    }
+  },
+  "awake": {
+    "packets": [
+      {
+        "v": 1,
+        "id": "0000000000000000",
+        "source": "sim",
+        "ts": 1735689600,
+        "quality": 0.9,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": null,
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000001",
+        "source": "sim",
+        "ts": 1735693200,
+        "quality": 0.9,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": null,
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000002",
+        "source": "sim",
+        "ts": 1735696800,
+        "quality": 0.9,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": null,
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000003",
+        "source": "sim",
+        "ts": 1735700400,
+        "quality": 0.9,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": null,
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000004",
+        "source": "sim",
+        "ts": 1735704000,
+        "quality": 0.9,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": null,
+        "snoring": 0
+      }
+    ],
+    "history": {
+      "source": "sim",
+      "total": 5,
+      "good": 5,
+      "metrics": {
+        "hr": {
+          "count": 5,
+          "buckets": 5,
+          "min": 65.0,
+          "max": 65.0,
+          "avg": 65.0
+        },
+        "spo2": {
+          "count": 5,
+          "buckets": 5,
+          "min": 99.0,
+          "max": 99.0,
+          "avg": 99.0
+        },
+        "hrv": {
+          "count": 5,
+          "buckets": 5,
+          "min": 60.0,
+          "max": 60.0,
+          "avg": 60.0
+        },
+        "skin": {
+          "count": 5,
+          "buckets": 5,
+          "min": 34.0,
+          "max": 34.0,
+          "avg": 34.0
+        },
+        "movement": {
+          "count": 5,
+          "buckets": 5,
+          "min": 0.0,
+          "max": 0.0,
+          "avg": 0.0
+        },
+        "snoring": {
+          "count": 5,
+          "buckets": 5,
+          "min": 0.0,
+          "max": 0.0,
+          "avg": 0.0
+        },
+        "rest_hr": {
+          "count": 5,
+          "buckets": 5,
+          "min": 65.0,
+          "max": 65.0,
+          "avg": 65.0
+        }
+      },
+      "width": 3600,
+      "quality": 0.7,
+      "expected": 24,
+      "points": [
+        {
+          "ts": 1735689600,
+          "hr": 65.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        },
+        {
+          "ts": 1735693200,
+          "hr": 65.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        },
+        {
+          "ts": 1735696800,
+          "hr": 65.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        },
+        {
+          "ts": 1735700400,
+          "hr": 65.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        },
+        {
+          "ts": 1735704000,
+          "hr": 65.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        }
+      ],
+      "health": [
+        {
+          "day": 1735689600,
+          "version": "experimental-1",
+          "components": {
+            "rest_hr": 100.0,
+            "hrv": 100.0,
+            "oxygen": 96.0,
+            "activity": 70.0,
+            "skin": 100.0
+          },
+          "weights": [
+            30.0,
+            25.0,
+            25.0,
+            10.0,
+            10.0
+          ],
+          "coverage": 1.0,
+          "value": 96.0
+        }
+      ],
+      "sleep": [
+        {
+          "day": 1735689600,
+          "version": "experimental-1",
+          "components": {
+            "continuity": null,
+            "stillness": null,
+            "snoring": null,
+            "oxygen": null
+          },
+          "weights": [
+            30.0,
+            20.0,
+            25.0,
+            25.0
+          ],
+          "coverage": 0.0,
+          "value": null
+        }
+      ]
+    }
+  },
+  "low": {
+    "packets": [
+      {
+        "v": 1,
+        "id": "0000000000000000",
+        "source": "sim",
+        "ts": 1735689600,
+        "quality": 0.1,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000001",
+        "source": "sim",
+        "ts": 1735693200,
+        "quality": 0.1,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000002",
+        "source": "sim",
+        "ts": 1735696800,
+        "quality": 0.1,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000003",
+        "source": "sim",
+        "ts": 1735700400,
+        "quality": 0.1,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000004",
+        "source": "sim",
+        "ts": 1735704000,
+        "quality": 0.1,
+        "hr": 65,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      }
+    ],
+    "history": {
+      "source": "sim",
+      "total": 5,
+      "good": 0,
+      "metrics": {},
+      "width": 3600,
+      "quality": 0.7,
+      "expected": 24,
+      "points": [
+        {
+          "ts": 1735689600,
+          "hr": null,
+          "spo2": null,
+          "hrv": null,
+          "skin": null,
+          "movement": null,
+          "breathing": null,
+          "snoring": null
+        },
+        {
+          "ts": 1735693200,
+          "hr": null,
+          "spo2": null,
+          "hrv": null,
+          "skin": null,
+          "movement": null,
+          "breathing": null,
+          "snoring": null
+        },
+        {
+          "ts": 1735696800,
+          "hr": null,
+          "spo2": null,
+          "hrv": null,
+          "skin": null,
+          "movement": null,
+          "breathing": null,
+          "snoring": null
+        },
+        {
+          "ts": 1735700400,
+          "hr": null,
+          "spo2": null,
+          "hrv": null,
+          "skin": null,
+          "movement": null,
+          "breathing": null,
+          "snoring": null
+        },
+        {
+          "ts": 1735704000,
+          "hr": null,
+          "spo2": null,
+          "hrv": null,
+          "skin": null,
+          "movement": null,
+          "breathing": null,
+          "snoring": null
+        }
+      ],
+      "health": [
+        {
+          "day": 1735689600,
+          "version": "experimental-1",
+          "components": {
+            "rest_hr": null,
+            "hrv": null,
+            "oxygen": null,
+            "activity": null,
+            "skin": null
+          },
+          "weights": [
+            30.0,
+            25.0,
+            25.0,
+            10.0,
+            10.0
+          ],
+          "coverage": 0.0,
+          "value": null
+        }
+      ],
+      "sleep": [
+        {
+          "day": 1735689600,
+          "version": "experimental-1",
+          "components": {
+            "continuity": null,
+            "stillness": null,
+            "snoring": null,
+            "oxygen": null
+          },
+          "weights": [
+            30.0,
+            20.0,
+            25.0,
+            25.0
+          ],
+          "coverage": 0.0,
+          "value": null
+        }
+      ]
+    }
+  },
+  "missing": {
+    "packets": [
+      {
+        "v": 1,
+        "id": "0000000000000000",
+        "source": "sim",
+        "ts": 1735689600,
+        "quality": 0.9,
+        "hr": null,
+        "hrv": null,
+        "spo2": null,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": null
+      },
+      {
+        "v": 1,
+        "id": "0000000000000001",
+        "source": "sim",
+        "ts": 1735693200,
+        "quality": 0.9,
+        "hr": null,
+        "hrv": null,
+        "spo2": null,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": null
+      },
+      {
+        "v": 1,
+        "id": "0000000000000002",
+        "source": "sim",
+        "ts": 1735696800,
+        "quality": 0.9,
+        "hr": null,
+        "hrv": null,
+        "spo2": null,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": null
+      },
+      {
+        "v": 1,
+        "id": "0000000000000003",
+        "source": "sim",
+        "ts": 1735700400,
+        "quality": 0.9,
+        "hr": null,
+        "hrv": null,
+        "spo2": null,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": null
+      },
+      {
+        "v": 1,
+        "id": "0000000000000004",
+        "source": "sim",
+        "ts": 1735704000,
+        "quality": 0.9,
+        "hr": null,
+        "hrv": null,
+        "spo2": null,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": null
+      }
+    ],
+    "history": {
+      "source": "sim",
+      "total": 5,
+      "good": 5,
+      "metrics": {
+        "skin": {
+          "count": 5,
+          "buckets": 5,
+          "min": 34.0,
+          "max": 34.0,
+          "avg": 34.0
+        },
+        "movement": {
+          "count": 5,
+          "buckets": 5,
+          "min": 0.0,
+          "max": 0.0,
+          "avg": 0.0
+        }
+      },
+      "width": 3600,
+      "quality": 0.7,
+      "expected": 24,
+      "points": [
+        {
+          "ts": 1735689600,
+          "hr": null,
+          "spo2": null,
+          "hrv": null,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": null
+        },
+        {
+          "ts": 1735693200,
+          "hr": null,
+          "spo2": null,
+          "hrv": null,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": null
+        },
+        {
+          "ts": 1735696800,
+          "hr": null,
+          "spo2": null,
+          "hrv": null,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": null
+        },
+        {
+          "ts": 1735700400,
+          "hr": null,
+          "spo2": null,
+          "hrv": null,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": null
+        },
+        {
+          "ts": 1735704000,
+          "hr": null,
+          "spo2": null,
+          "hrv": null,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": null
+        }
+      ],
+      "health": [
+        {
+          "day": 1735689600,
+          "version": "experimental-1",
+          "components": {
+            "rest_hr": null,
+            "hrv": null,
+            "oxygen": null,
+            "activity": 70.0,
+            "skin": 100.0
+          },
+          "weights": [
+            30.0,
+            25.0,
+            25.0,
+            10.0,
+            10.0
+          ],
+          "coverage": 0.2,
+          "value": null
+        }
+      ],
+      "sleep": [
+        {
+          "day": 1735689600,
+          "version": "experimental-1",
+          "components": {
+            "continuity": 100.0,
+            "stillness": 100.0,
+            "snoring": null,
+            "oxygen": null
+          },
+          "weights": [
+            30.0,
+            20.0,
+            25.0,
+            25.0
+          ],
+          "coverage": 0.5,
+          "value": null
+        }
+      ]
+    }
+  },
+  "mixed": {
+    "packets": [
+      {
+        "v": 1,
+        "id": "0000000000000000",
+        "source": "sim",
+        "ts": 1735689600,
+        "quality": 0.7,
+        "hr": 69,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000001",
+        "source": "sim",
+        "ts": 1735693200,
+        "quality": 0.7,
+        "hr": 70,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 1,
+        "sleep": "s1",
+        "snoring": 1
+      },
+      {
+        "v": 1,
+        "id": "0000000000000002",
+        "source": "sim",
+        "ts": 1735696800,
+        "quality": 0.7,
+        "hr": 71,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      },
+      {
+        "v": 1,
+        "id": "0000000000000003",
+        "source": "sim",
+        "ts": 1735704000,
+        "quality": 0.7,
+        "hr": 72,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 1
+      },
+      {
+        "v": 1,
+        "id": "0000000000000004",
+        "source": "sim",
+        "ts": 1735707600,
+        "quality": 0.7,
+        "hr": 73,
+        "hrv": 60,
+        "spo2": 99,
+        "skin": 34,
+        "movement": 0,
+        "sleep": "s1",
+        "snoring": 0
+      }
+    ],
+    "history": {
+      "source": "sim",
+      "total": 5,
+      "good": 5,
+      "metrics": {
+        "hr": {
+          "count": 5,
+          "buckets": 5,
+          "min": 69.0,
+          "max": 73.0,
+          "avg": 71.0
+        },
+        "spo2": {
+          "count": 5,
+          "buckets": 5,
+          "min": 99.0,
+          "max": 99.0,
+          "avg": 99.0
+        },
+        "hrv": {
+          "count": 5,
+          "buckets": 5,
+          "min": 60.0,
+          "max": 60.0,
+          "avg": 60.0
+        },
+        "skin": {
+          "count": 5,
+          "buckets": 5,
+          "min": 34.0,
+          "max": 34.0,
+          "avg": 34.0
+        },
+        "movement": {
+          "count": 5,
+          "buckets": 5,
+          "min": 0.0,
+          "max": 1.0,
+          "avg": 0.2
+        },
+        "snoring": {
+          "count": 5,
+          "buckets": 5,
+          "min": 0.0,
+          "max": 1.0,
+          "avg": 0.4
+        },
+        "rest_hr": {
+          "count": 4,
+          "buckets": 4,
+          "min": 69.0,
+          "max": 73.0,
+          "avg": 71.25
+        }
+      },
+      "width": 3600,
+      "quality": 0.7,
+      "expected": 24,
+      "points": [
+        {
+          "ts": 1735689600,
+          "hr": 69.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        },
+        {
+          "ts": 1735693200,
+          "hr": 70.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 1.0,
+          "breathing": null,
+          "snoring": 1.0
+        },
+        {
+          "ts": 1735696800,
+          "hr": 71.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        },
+        {
+          "ts": 1735704000,
+          "hr": 72.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 1.0
+        },
+        {
+          "ts": 1735707600,
+          "hr": 73.0,
+          "spo2": 99.0,
+          "hrv": 60.0,
+          "skin": 34.0,
+          "movement": 0.0,
+          "breathing": null,
+          "snoring": 0.0
+        }
+      ],
+      "health": [
+        {
+          "day": 1735689600,
+          "version": "experimental-1",
+          "components": {
+            "rest_hr": 90.62,
+            "hrv": 100.0,
+            "oxygen": 96.0,
+            "activity": 90.0,
+            "skin": 100.0
+          },
+          "weights": [
+            30.0,
+            25.0,
+            25.0,
+            10.0,
+            10.0
+          ],
+          "coverage": 1.0,
+          "value": 95.2
+        }
+      ],
+      "sleep": [
+        {
+          "day": 1735689600,
+          "version": "experimental-1",
+          "components": {
+            "continuity": 83.33333333333333,
+            "stillness": 80.0,
+            "snoring": 60.0,
+            "oxygen": 96.0
+          },
+          "weights": [
+            30.0,
+            20.0,
+            25.0,
+            25.0
+          ],
+          "coverage": 1.0,
+          "value": 80.0
+        }
+      ]
+    }
+  }
+}
