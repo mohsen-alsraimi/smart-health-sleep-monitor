@@ -1,5 +1,4 @@
-import hashlib, logging, os, re, secrets, time, json
-from functools import lru_cache
+import hashlib, os, re, secrets, time, json
 from datetime import date, timedelta
 from typing import Annotated, Literal
 from fastapi import FastAPI, Depends, HTTPException, Request, Response, Query
@@ -30,36 +29,39 @@ app.add_middleware(
 )
 
 
-@lru_cache(maxsize=16)
-def untrusted_peer(peer):
-    # Uvicorn leaves the socket address intact for peers outside the allowlist.
-    logging.getLogger("uvicorn.error").warning(
-        "Untrusted HTTPS proxy peer %s on /health. Verify ingress before updating FORWARDED_ALLOW_IPS.",
-        peer,
+def readiness_probe(request: Request):
+    hosts = request.headers.getlist("host")
+    return (
+        request.method == "GET"
+        and request.scope["path"] == "/ready"
+        and len(hosts) == 1
+        and re.fullmatch(r"healthcheck\.railway\.app(?::[0-9]{1,5})?", hosts[0].lower())
+        and "authorization" not in request.headers
+        and not request.scope["query_string"]
     )
+
+
+def railway_https(request: Request, domain: str) -> bool:
+    # Trust comes from a sealed Railway environment, never from the headers
+    # themselves. Public ingress overwrites these two forwarded fields.
+    if request.headers.getlist("x-forwarded-proto") != ["https"]:
+        return False
+    for name in ("host", "x-forwarded-host"):
+        values = request.headers.getlist(name)
+        if len(values) != 1 or values[0].lower() not in (domain, domain + ":443"):
+            return False
+    return True
 
 
 @app.middleware("http")
 async def transport(request: Request, call_next):
-    if db.production and request.scope["scheme"] != "https":
-        if (
-            request.method == "GET"
-            and request.scope["path"] == "/health"
-            and request.headers.getlist("x-forwarded-proto") == ["https"]
-            and request.client
-        ):
-            untrusted_peer(request.client.host)
-        # Railway probes the container directly. No other path may bypass TLS.
-        if not (
-            request.method == "GET"
-            and request.scope["path"] == "/ready"
-            and re.fullmatch(
-                r"healthcheck\.railway\.app(?::[0-9]{1,5})?",
-                request.headers.get("host", "").lower(),
-            )
-            and "authorization" not in request.headers
-            and not request.scope["query_string"]
-        ):
+    if db.production and not readiness_probe(request):
+        domain = getattr(request.app.state, "railway_domain", None)
+        if domain is not None:
+            if not railway_https(request, domain):
+                return Response(status_code=400)
+            request.scope["scheme"] = "https"
+        elif request.scope["scheme"] != "https":
             return Response(status_code=400)
     response = await call_next(request)
     response.headers["Cache-Control"] = "no-store"

@@ -12,6 +12,95 @@ from backend import db, serve
 from backend.main import app
 from tests.test_api import client
 
+DOMAIN = "atlas-test.up.railway.app"
+RAILWAY = {
+    "ENVIRONMENT": "production",
+    "TRUST_RAILWAY_INGRESS": "true",
+    "RAILWAY_ENVIRONMENT_ID": "fixture-environment",
+    "RAILWAY_SERVICE_ID": "fixture-service",
+    "RAILWAY_PUBLIC_DOMAIN": DOMAIN,
+}
+EDGE = {"x-forwarded-proto": "https", "x-forwarded-host": DOMAIN}
+
+
+@pytest.mark.parametrize(
+    "key,value",
+    [
+        ("TRUST_RAILWAY_INGRESS", "yes"),
+        ("RAILWAY_SERVICE_ID", ""),
+        ("RAILWAY_ENVIRONMENT_ID", ""),
+        ("RAILWAY_PUBLIC_DOMAIN", ""),
+        ("RAILWAY_PUBLIC_DOMAIN", "https://example.org"),
+        ("RAILWAY_PUBLIC_DOMAIN", "*.example.org"),
+        ("RAILWAY_PUBLIC_DOMAIN", "api.railway.internal"),
+        ("RAILWAY_PUBLIC_DOMAIN", "healthcheck.railway.app"),
+        ("FORWARDED_ALLOW_IPS", "*"),
+        ("FORWARDED_ALLOW_IPS", "127.0.0.1"),
+        ("ALLOW_WATCH", "true"),
+    ],
+)
+def test_railway_invalid_config(key, value):
+    with pytest.raises(RuntimeError):
+        serve.settings({**RAILWAY, key: value})
+
+
+def test_railway_launcher_disables_uvicorn_proxy_handling(monkeypatch):
+    monkeypatch.delenv("FORWARDED_ALLOW_IPS", raising=False)
+    for k, v in RAILWAY.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setenv("ALLOW_WATCH", "false")
+    monkeypatch.setattr(app.state, "railway_domain", None, raising=False)
+    monkeypatch.setattr(db, "migrate", lambda: None)
+    options = {}
+    monkeypatch.setattr(serve.uvicorn, "run", lambda app, **kw: options.update(kw))
+    serve.main()
+    assert app.state.railway_domain == DOMAIN
+    assert options["proxy_headers"] is False
+    assert options["forwarded_allow_ips"] == []
+
+
+def test_railway_edge_contract(client, monkeypatch):
+    monkeypatch.setattr(db, "production", True)
+    base = "http://" + DOMAIN
+    # Default mode does not infer trust from headers or platform-like names.
+    assert client.get(base + "/health", headers=EDGE).status_code == 400
+    monkeypatch.setattr(app.state, "railway_domain", DOMAIN, raising=False)
+    for peer in ("192.0.2.9", "198.51.100.17", "2001:db8::4"):
+        with TestClient(app, base_url=base, client=(peer, 35189)) as edge:
+            for endpoint in ("/health", "/ready"):
+                response = edge.get(endpoint, headers=EDGE)
+                assert response.status_code == 200
+                assert "strict-transport-security" in response.headers
+                assert response.headers["cache-control"] == "no-store"
+            assert edge.get("/me", headers=EDGE).status_code == 401
+            assert edge.get("http://healthcheck.railway.app/ready").status_code == 200
+            assert edge.get("http://healthcheck.railway.app/me").status_code == 400
+    assert client.get(base + "/me", headers=EDGE).status_code == 200
+    redirect = client.get(
+        base + "/health/",
+        headers={
+            **EDGE,
+            "forwarded": "host=attacker.invalid;proto=http",
+            "x-forwarded-for": "203.0.113.3",
+        },
+        follow_redirects=False,
+    )
+    assert redirect.headers["location"] == f"https://{DOMAIN}/health"
+    for headers in (
+        {},
+        {"x-forwarded-proto": "https"},
+        {"x-forwarded-host": DOMAIN},
+        {**EDGE, "x-forwarded-proto": "http"},
+        {**EDGE, "x-forwarded-proto": "http, https"},
+        {**EDGE, "host": "api.railway.internal"},
+        {**EDGE, "x-forwarded-host": DOMAIN + ".example.org"},
+        {**EDGE, "x-forwarded-host": DOMAIN + ":8080"},
+        {**EDGE, "x-forwarded-host": DOMAIN + ",other.example.org"},
+        [*EDGE.items(), ("x-forwarded-proto", "https")],
+        [*EDGE.items(), ("x-forwarded-host", DOMAIN)],
+    ):
+        assert client.get(base + "/me", headers=headers).status_code == 400
+
 
 @pytest.mark.parametrize("scheme", ["postgres", "postgresql", "postgresql+psycopg"])
 def test_railway_postgres_url(scheme):
@@ -109,6 +198,7 @@ def test_unsafe_startup_settings(setting, value):
 
 
 def test_migrate_before_bind(monkeypatch):
+    monkeypatch.delenv("TRUST_RAILWAY_INGRESS", raising=False)
     monkeypatch.setenv("ENVIRONMENT", "production")
     monkeypatch.setenv("ALLOW_WATCH", "false")
     monkeypatch.setenv("PORT", "45321")

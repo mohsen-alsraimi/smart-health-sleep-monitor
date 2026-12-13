@@ -1,5 +1,11 @@
 # Team 4 implementation log
 
+## 2026-12-13 · Railway HTTPS ingress correction
+
+Reproduced public HTTPS 400 on /health and /ready with valid TLS on the original deployment. Superseded peer discovery with opt-in environment trust for Railway's HTTP edge. [Deployment steps](DEPLOYMENT.md#verify-the-proxy-and-access-policy) require trusted private services and no direct TCP exposure. Proxy headers cannot prove edge identity. No IP ranges or individual addresses were added.
+
+60 backend tests, both live API scenarios, 33 Flutter tests, Flutter analysis and debug APK build passed. A loopback-only Uvicorn smoke test with simulated Railway metadata and headers and a temporary PostgreSQL 17 instance verified public-style and internal probes, HTTP rejection, authentication, watch rejection, synthetic data operations, concurrent migrations and TLS hostname checks. The real environment isolation and updated public responses still require verification at rollout.
+
 ## 2026-12-13 · Phase 2 deployment checks
 
 The feature-branch deployment uses a private Railway database hostname and honors the stricter PostgreSQL TLS setting from the URL or PGSSLMODE. The production probe accepts Railway's hostname with or without a port. Tests reject a lookalike hostname, query strings, authorization headers, other routes and untrusted forwarded headers.

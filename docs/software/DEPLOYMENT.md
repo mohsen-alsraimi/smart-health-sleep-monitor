@@ -11,7 +11,7 @@ Only the FastAPI service is deployed. The installed Android companion remains of
 3. In API **Settings → Source → Connect Repo**, select `smart-health-sleep-monitor`. Choose **feature/online-app** as the deployment branch. Disable automatic deployments for manual review. Check the staged source and commit before applying changes. Keep **Root Directory** at the repository root. Both Dockerfile and railway.toml are there.
 4. Leave custom build, start and pre-deploy commands blank. Use one replica. Confirm Dockerfile detection and the effective `/ready` healthcheck with a 120-second timeout. Deploy the staged changes. For a manual redeploy use **Ctrl+K → Deploy Latest Commit** after checking the selected branch. Check the build, migration and deployment logs.
 5. Under **Settings → Networking → Public Networking**, select **Generate Domain** for the API only, using the automatically detected port. Do not add a raw TCP proxy to the API. Keep this environment isolated from untrusted workloads.
-6. Verify the ingress peer as described below, then run the HTTPS checks. Confirm the active deployment uses the reviewed revision. Railway deployment healthchecks run at rollout. Arrange separate monitoring for ongoing uptime.
+6. After the API has a public domain, verify isolation and enable the Railway ingress mode below. Run the public HTTPS checks after the updated deployment is active. Railway deployment healthchecks run at rollout. Arrange separate monitoring for ongoing uptime.
 
 |API variable|Dashboard value|
 |---|---|
@@ -20,7 +20,9 @@ Only the FastAPI service is deployed. The installed Android companion remains of
 |PGSSLMODE|`require` for encrypted synthetic tests. Use `verify-full` when the server has a matching certificate and you have its trusted CA.|
 |ALLOW_WATCH|`false` (the image refuses other values)|
 |WATCH_OWNERS|`{}` or leave unset|
-|FORWARDED_ALLOW_IPS|Comma-separated verified immediate proxy IPs or CIDRs. Initially leave unset when discovering peers. Default is loopback only.|
+|TRUST_RAILWAY_INGRESS|Set to `true` only after completing the isolation checks below. Defaults to `false`.|
+|FORWARDED_ALLOW_IPS|Delete this variable on Railway. The launcher rejects combining an IP list or wildcard with Railway mode.|
+|RAILWAY_PUBLIC_DOMAIN, RAILWAY_ENVIRONMENT_ID, RAILWAY_SERVICE_ID|Railway-provided runtime metadata. Do not override. The public domain must be the exact API hostname without a scheme, port or path.|
 |PORT|Leave unset. Railway injects this at runtime.|
 |WEB_ORIGIN|Leave unset for API-only tests. For a browser client supply one exact HTTPS origin, without a trailing slash.|
 
@@ -28,12 +30,19 @@ Keep scoring defaults in [SCORING.md](SCORING.md). Session tokens are generated 
 
 ### Verify the proxy and access policy
 
-Railway terminates public TLS. Uvicorn trusts the forwarded scheme only from explicitly configured network peers. Use verified ingress ranges for this environment. If unknown, request **GET /health** over the generated HTTPS domain without credentials. A 400 with `Untrusted HTTPS proxy peer` in API logs shows the socket peer seen by Uvicorn. Check the peer against Railway networking information or confirm with Railway support before allowing it. A log entry alone does not prove a peer is trusted. Repeat across ingress routes as necessary. Enter verified IPs or the narrow verified ranges in **Variables → FORWARDED_ALLOW_IPS**, apply and redeploy. Do not use the public domain's DNS address as a proxy range, trust every private address, set a wildcard, or disable the HTTPS check. Address changes may require updating this list.
+Railway's [HTTP edge](https://docs.railway.com/networking/public-networking/specs-and-limits) terminates TLS and replaces client-supplied forwarded host and protocol headers. [Railway support](https://station.railway.com/questions/railway-http-ingress-and-trusted-client-a25955eb) confirms that the socket IP range is unstable and private services can supply identical headers. There is no signed edge identity. The trust boundary is the project environment.
+
+1. In the API service's **Settings → Networking**, confirm the generated HTTPS domain is the sole public path to the API. **No TCP proxy** may route to the API listener. Check for tunnels or other services forwarding arbitrary traffic to its private address.
+2. Audit every service and deployment permission in this environment. Only trusted workloads and maintainers may have access. An internal caller could forge the entire header set. Move untrusted workloads to another environment or use an authenticated gateway before enabling this mode. If isolation cannot be ensured, keep the setting off.
+3. For the existing deployment keep the current domain. Check that [Railway's runtime variable](https://docs.railway.com/variables/reference) RAILWAY_PUBLIC_DOMAIN is `smart-health-sleep-monitor-production.up.railway.app`. Only this configured hostname is supported. Leave the Docker start command unchanged. Delete FORWARDED_ALLOW_IPS and set TRUST_RAILWAY_INGRESS=true on the API service. Deploy the reviewed feature/online-app revision containing this change. The old revision lacks this switch.
+4. The launcher disables Uvicorn proxy processing in Railway mode. The middleware requires one Host and one X-Forwarded-Host matching the domain (optional :443) plus one X-Forwarded-Proto equal to https. It promotes only the request scheme. It never rewrites the client address from forwarded headers. These checks enforce the expected request shape. They cannot authenticate private callers. All normal token, ownership, TLS and synthetic-data checks remain in force.
+
+If the public endpoints still return 400, verify the active commit, actual public domain, launcher and single-edge routing. Never whitelist observed peers or the entire shared IP range. For rollback remove TRUST_RAILWAY_INGRESS and redeploy to restore default loopback-only forwarding. Explicit peer CIDRs remain available for self-managed proxies outside Railway mode.
 
 The sole direct HTTP exception is an unauthenticated GET /ready with Railway's healthcheck hostname and no query string. It returns only readiness. A green deployment alone cannot verify the public HTTPS route. Run these commands in PowerShell after replacing the hostname.
 
 ```powershell
-$base = 'https://YOUR-GENERATED-DOMAIN'
+$base = 'https://smart-health-sleep-monitor-production.up.railway.app'
 Invoke-RestMethod "$base/health"   # alive
 Invoke-RestMethod "$base/ready"    # ready
 curl.exe -sS -o NUL -w "%{http_code}" "$base/me"   # 401
@@ -64,7 +73,7 @@ Use the root README environment and `backend/requirements-test.txt` for developm
 docker build --pull -t pulse-atlas-api .
 ```
 
-For a local container test provide a private, ignored environment file containing the production variables above and PORT=8000. Use a disposable TLS-enabled database reachable from the container. Bind only to loopback with `docker run --rm --env-file .env.railway-test -p 127.0.0.1:8000:8000 pulse-atlas-api`. Probe readiness with `curl.exe -H "Host: healthcheck.railway.app" http://127.0.0.1:8000/ready`. Use an approved TLS proxy for application requests.
+For a local container test keep TRUST_RAILWAY_INGRESS=false. Provide a private, ignored environment file with ENVIRONMENT=production, ALLOW_WATCH=false, DATABASE_URL and PORT=8000. Use a disposable TLS-enabled database reachable from the container. Bind only to loopback with `docker run --rm --env-file .env.railway-test -p 127.0.0.1:8000:8000 pulse-atlas-api`. Probe readiness with `curl.exe -H "Host: healthcheck.railway.app" http://127.0.0.1:8000/ready`. Use an approved TLS proxy for application requests.
 
 Railway references include [service setup](https://docs.railway.com/services), [GitHub deployments](https://docs.railway.com/deployments/github-autodeploys), [PostgreSQL](https://docs.railway.com/databases/postgresql), [proxy headers](https://docs.railway.com/networking/public-networking/specs-and-limits), [healthchecks](https://docs.railway.com/deployments/healthchecks) and [config as code](https://docs.railway.com/config-as-code/reference).
 
